@@ -1,15 +1,172 @@
 
-<h1>GAMGOMA00</h1>
-<h2>Cybersecurity | Web Application Security</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07110d">
+    <title>GAMGOMA00 | Cybersecurity Labs</title>
 
-<p>
-Exploring the security of web applications,
-one vulnerability at a time.
-</p>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<p>
-A collection of hands-on labs, technical
-experiments, and cybersecurity projects.
-</p>
+        body {
+            min-height: 100vh;
+            background: #07110d;
+            color: #e5e7eb;
+            font-family: Consolas, "Courier New", monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
 
-<h2>HTB Lab Write-ups</h2>
+        .container {
+            width: 100%;
+            max-width: 850px;
+            border: 1px solid #14532d;
+            background: #0b1711;
+            padding: 45px;
+            box-shadow: 0 0 35px rgba(0, 80, 40, 0.12);
+        }
+
+        .logo {
+            color: #00c853;
+            font-size: 58px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            color: #00c853;
+            font-size: 38px;
+            letter-spacing: 5px;
+        }
+
+        .subtitle {
+            color: #86efac;
+            margin-top: 12px;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .intro {
+            color: #9ca3af;
+            line-height: 1.8;
+            margin: 25px 0 40px;
+            max-width: 650px;
+        }
+
+        h2 {
+            color: #4ade80;
+            font-size: 19px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #14532d;
+            padding-bottom: 12px;
+        }
+
+        .lab-list {
+            list-style: none;
+        }
+
+        .lab-list li {
+            margin: 12px 0;
+        }
+
+        .lab-list a {
+            display: block;
+            padding: 16px 18px;
+            color: #d1fae5;
+            background: #102319;
+            border: 1px solid #14532d;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .lab-list a:hover {
+            background: #064e3b;
+            border-color: #00c853;
+            color: #ffffff;
+            transform: translateX(5px);
+        }
+
+        .status {
+            color: #4ade80;
+            font-size: 12px;
+            margin-top: 35px;
+        }
+
+        footer {
+            margin-top: 15px;
+            color: #4b5563;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 28px 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+                letter-spacing: 3px;
+            }
+
+            .logo {
+                font-size: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <div class="logo">☠</div>
+
+        <h1>GAMGOMA00</h1>
+
+        <p class="subtitle">
+            CYBERSECURITY | WEB APPLICATION SECURITY
+        </p>
+
+        <p class="intro">
+            Exploring the security of web applications,
+            one vulnerability at a time.
+            <br><br>
+            A collection of hands-on labs, technical experiments,
+            and cybersecurity learning experiences.
+        </p>
+
+        <section>
+            <h2> // HACK THE BOX — COMPLETED LABS</h2>
+
+            <ul class="lab-list">
+                <li>
+                    <a href="machines/blue.html">
+                        [01] Blue — Windows
+                    </a>
+                </li>
+
+                <li>
+                    <a href="machines/nibbles.html">
+                        [02] Nibbles — Linux
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <p class="status">
+            ● SYSTEM STATUS: ACTIVE
+        </p>
+
+        <footer>
+            GAMGOMA00 © 2026 — Learning through practice.
+        </footer>
+
+    </main>
+</body>
+</html>
