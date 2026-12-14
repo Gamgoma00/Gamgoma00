@@ -4,169 +4,469 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="GAMGOMA00 - Cybersecurity portfolio, web application security, penetration testing labs and personal tools.">
     <meta name="theme-color" content="#07110d">
-    <title>GAMGOMA00 | Cybersecurity Labs</title>
+
+    <title>GAMGOMA00 | Cybersecurity Portfolio</title>
 
     <style>
+        :root {
+            --bg: #07110d;
+            --surface: #0b1711;
+            --surface-light: #102019;
+            --green: #00c853;
+            --light-green: #4ade80;
+            --text: #d1fae5;
+            --muted: #8ba797;
+            --border: #19452d;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
         body {
-            min-height: 100vh;
-            background: #07110d;
-            color: #e5e7eb;
+            background: var(--bg);
+            color: var(--text);
             font-family: Consolas, "Courier New", monospace;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 30px 20px;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
         .container {
-            width: 100%;
-            max-width: 850px;
-            border: 1px solid #14532d;
-            background: #0b1711;
-            padding: 45px;
-            box-shadow: 0 0 35px rgba(0, 80, 40, 0.12);
+            width: min(1050px, 90%);
+            margin: auto;
         }
 
-        .logo {
-            color: #00c853;
-            font-size: 58px;
-            margin-bottom: 12px;
+        header {
+            border-bottom: 1px solid var(--border);
+            background: rgba(7, 17, 13, 0.96);
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
-        h1 {
-            color: #00c853;
-            font-size: 38px;
-            letter-spacing: 5px;
+        nav {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
         }
 
-        .subtitle {
-            color: #86efac;
-            margin-top: 12px;
-            font-size: 14px;
+        .brand {
+            color: var(--light-green);
+            font-size: 20px;
+            font-weight: bold;
             letter-spacing: 2px;
         }
 
-        .intro {
-            color: #9ca3af;
-            line-height: 1.8;
-            margin: 25px 0 40px;
-            max-width: 650px;
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            font-size: 13px;
+            color: var(--muted);
         }
 
-        h2 {
-            color: #4ade80;
-            font-size: 19px;
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        .hero {
+            padding: 110px 0 95px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .terminal-label {
+            color: var(--green);
+            font-size: 13px;
             margin-bottom: 20px;
-            border-bottom: 1px solid #14532d;
-            padding-bottom: 12px;
         }
 
-        .lab-list {
-            list-style: none;
+        .hero h1 {
+            font-size: clamp(38px, 7vw, 66px);
+            line-height: 1.2;
+            color: var(--light-green);
+            margin-bottom: 18px;
         }
 
-        .lab-list li {
-            margin: 12px 0;
+        .hero h2 {
+            font-size: clamp(17px, 3vw, 23px);
+            color: var(--text);
+            font-weight: normal;
+            margin-bottom: 22px;
         }
 
-        .lab-list a {
-            display: block;
-            padding: 16px 18px;
-            color: #d1fae5;
-            background: #102319;
-            border: 1px solid #14532d;
-            text-decoration: none;
-            transition: 0.2s ease;
+        .hero p {
+            max-width: 690px;
+            color: var(--muted);
+            font-size: 15px;
         }
 
-        .lab-list a:hover {
-            background: #064e3b;
-            border-color: #00c853;
-            color: #ffffff;
-            transform: translateX(5px);
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 32px;
         }
 
-        .status {
-            color: #4ade80;
+        .button {
+            display: inline-block;
+            padding: 11px 19px;
+            border: 1px solid var(--green);
+            color: var(--light-green);
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .button.primary {
+            background: var(--green);
+            color: #06110b;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: var(--green);
+            color: #06110b;
+        }
+
+        section {
+            padding: 75px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-label {
+            color: var(--green);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 27px;
+            color: var(--light-green);
+            margin-bottom: 30px;
+        }
+
+        .about-text {
+            max-width: 800px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 25px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--green);
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            color: var(--light-green);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .card-link {
+            color: var(--green);
+            font-size: 13px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            padding: 7px 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--light-green);
             font-size: 12px;
-            margin-top: 35px;
+        }
+
+        .contact-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 28px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin-bottom: 20px;
         }
 
         footer {
-            margin-top: 15px;
-            color: #4b5563;
+            padding: 25px 0;
+            color: #648574;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .status {
+            color: var(--green);
+            margin-top: 12px;
             font-size: 12px;
         }
 
-        @media (max-width: 600px) {
-            .container {
-                padding: 28px 20px;
+        @media (max-width: 650px) {
+            nav {
+                padding: 18px 0;
+                align-items: flex-start;
+                flex-direction: column;
             }
 
-            h1 {
-                font-size: 28px;
-                letter-spacing: 3px;
+            .nav-links {
+                gap: 14px;
             }
 
-            .logo {
-                font-size: 45px;
+            .hero {
+                padding: 75px 0;
+            }
+
+            section {
+                padding: 55px 0;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 
 <body>
-    <main class="container">
 
-        <div class="logo">☠</div>
+<header>
+    <div class="container">
+        <nav>
+            <a class="brand" href="#home">☠ GAMGOMA00</a>
 
-        <h1>GAMGOMA00</h1>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#labs">HTB Labs</a>
+                <a href="#skills">Focus</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </div>
+</header>
 
-        <p class="subtitle">
-            CYBERSECURITY | WEB APPLICATION SECURITY
-        </p>
+<main>
 
-        <p class="intro">
-            Exploring the security of web applications,
-            one vulnerability at a time.
-            <br><br>
-            A collection of hands-on labs, technical experiments,
-            and cybersecurity learning experiences.
-        </p>
+    <div class="container">
+        <section class="hero" id="home">
+            <div class="terminal-label">~/portfolio $ whoami</div>
 
-        <section>
-            <h2> // HACK THE BOX — COMPLETED LABS</h2>
+            <h1>GAMGOMA00</h1>
 
-            <ul class="lab-list">
-                <li>
-                    <a href="machines/blue.html">
-                        [01] Blue — Windows
-                    </a>
-                </li>
+            <h2>Cybersecurity | Web Application Security</h2>
 
-                <li>
-                    <a href="machines/nibbles.html">
-                        [02] Nibbles — Linux
-                    </a>
-                </li>
-            </ul>
+            <p>
+                Computer Science student interested in Web Application
+                Security and Penetration Testing. Building practical
+                experience through security labs, technical experiments,
+                and personal projects.
+            </p>
+
+            <div class="hero-actions">
+                <a class="button primary" href="#projects">Explore Projects</a>
+                <a class="button" href="https://github.com/Gamgoma00"
+                   target="_blank" rel="noopener noreferrer">
+                    GitHub Profile
+                </a>
+            </div>
+
+            <div class="status">● SYSTEM STATUS: ACTIVE</div>
         </section>
 
-        <p class="status">
-            ● SYSTEM STATUS: ACTIVE
-        </p>
+        <section id="about">
+            <div class="section-label">// 01 — ABOUT</div>
+            <h2 class="section-title">About Me</h2>
 
-        <footer>
-            GAMGOMA00 © 2026 — Learning through practice.
-        </footer>
+            <p class="about-text">
+                I'm a Computer Science student developing my technical
+                knowledge in cybersecurity, with a particular interest
+                in web vulnerabilities, reconnaissance, and security
+                testing.
 
-    </main>
+                I work on personal security-related tools using Python
+                and Bash, and practice through controlled environments
+                such as Hack The Box.
+
+                My focus is on understanding how systems work, identifying
+                weaknesses, and continuously improving my technical skills.
+            </p>
+        </section>
+
+        <section id="projects">
+            <div class="section-label">// 02 — PROJECTS</div>
+            <h2 class="section-title">Personal Projects</h2>
+
+            <div class="grid">
+
+                <article class="card">
+                    <h3>Async Web Directory Scanner</h3>
+                    <p>
+                        A Python-based asynchronous web directory scanner
+                        built with asyncio and HTTPX, supporting
+                        configurable concurrency and response filtering.
+                    </p>
+                    <a class="card-link"
+                       href="https://github.com/Gamgoma00/async-web-directory-scanner"
+                       target="_blank" rel="noopener noreferrer">
+                        View Repository →
+                    </a>
+                </article>
+
+                <article class="card">
+                    <h3>E_Scaler</h3>
+                    <p>
+                        A Bash-based Linux privilege escalation
+                        enumeration tool that checks system information,
+                        SUID/SGID binaries, cron configurations,
+                        and other security-relevant details.
+                    </p>
+                    <a class="card-link"
+                       href="https://github.com/Gamgoma00/E_Scaler"
+                       target="_blank" rel="noopener noreferrer">
+                        View Repository →
+                    </a>
+                </article>
+
+                <article class="card">
+                    <h3>Pentest Journey</h3>
+                    <p>
+                        A learning and documentation repository
+                        for cybersecurity concepts and practical
+                        penetration testing progress.
+                    </p>
+                    <a class="card-link"
+                       href="https://github.com/Gamgoma00/Pentest-Journey"
+                       target="_blank" rel="noopener noreferrer">
+                        View Repository →
+                    </a>
+                </article>
+
+                <article class="card">
+                    <h3>SQL Injection Payloads</h3>
+                    <p>
+                        A categorized collection of SQL injection
+                        payload examples covering different testing
+                        approaches.
+                    </p>
+                    <a class="card-link"
+                       href="https://github.com/Gamgoma00/someSQLI-payloads"
+                       target="_blank" rel="noopener noreferrer">
+                        View Repository →
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="labs">
+            <div class="section-label">// 03 — PRACTICAL LABS</div>
+            <h2 class="section-title">Hack The Box</h2>
+
+            <div class="grid">
+
+                <article class="card">
+                    <h3>Blue</h3>
+                    <p>
+                        Windows machine — Hack The Box.
+                        Technical walkthrough and learning notes.
+                    </p>
+                    <a class="card-link" href="machines/blue.html">
+                        Explore Lab →
+                    </a>
+                </article>
+
+                <article class="card">
+                    <h3>Nibbles</h3>
+                    <p>
+                        Linux machine — Hack The Box.
+                        Technical walkthrough and learning notes.
+                    </p>
+                    <a class="card-link" href="machines/nibbles.html">
+                        Explore Lab →
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="section-label">// 04 — TECHNICAL FOCUS</div>
+            <h2 class="section-title">Areas of Interest</h2>
+
+            <div class="tags">
+                <span class="tag">Web Application Security</span>
+                <span class="tag">Penetration Testing</span>
+                <span class="tag">Reconnaissance</span>
+                <span class="tag">Linux</span>
+                <span class="tag">Python</span>
+                <span class="tag">Bash</span>
+                <span class="tag">SQL Injection</span>
+                <span class="tag">Privilege Escalation</span>
+                <span class="tag">Network Security</span>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="section-label">// 05 — CONTACT</div>
+            <h2 class="section-title">Find Me Online</h2>
+
+            <div class="contact-box">
+                <p>
+                    Interested in cybersecurity, practical learning,
+                    and technical collaboration.
+                </p>
+
+                <a class="button"
+                   href="https://github.com/Gamgoma00"
+                   target="_blank" rel="noopener noreferrer">
+                    GitHub Profile →
+                </a>
+            </div>
+        </section>
+    </div>
+
+</main>
+
+<footer>
+    <div class="container">
+        GAMGOMA00 © 2026 — Learning through practice.
+        <div class="status">END OF TRANSMISSION_</div>
+    </div>
+</footer>
+
 </body>
 </html>
