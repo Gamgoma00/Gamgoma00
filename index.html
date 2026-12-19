@@ -40,13 +40,14 @@
     }
     nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
     .brand { display: inline-flex; align-items: center; gap: 11px; font: 700 17px var(--mono); letter-spacing: .12em; white-space: nowrap; }
-    .brand-mark {
-      width: 28px; height: 28px; display: grid; place-items: center;
-      border: 1px solid rgba(138,191,131,.55); border-radius: 50%;
-      color: var(--green-bright); font: 700 12px var(--mono);
-      box-shadow: 0 0 22px rgba(138,191,131,.09), inset 0 0 12px rgba(138,191,131,.06);
+    .brand-name { color: var(--text); }
+    .brand-name .wordmark-accent { color: var(--green-bright); }
+    .logo-zero { position: relative; display: inline-block; color: var(--green-bright); }
+    .inline-skull {
+      position: absolute; left: 50%; top: 51%; transform: translate(-50%, -50%);
+      color: var(--bg); font: 700 8px/1 var(--mono); font-style: normal;
+      letter-spacing: 0; pointer-events: none;
     }
-    .brand-name span { color: var(--green-bright); }
     .nav-links { display: flex; align-items: center; gap: 27px; color: #9aa398; font: 11px var(--mono); letter-spacing: .06em; }
     .nav-links a { transition: color .2s ease; }
     .nav-links a:hover { color: var(--green-bright); }
@@ -160,8 +161,7 @@
   <div class="wrap">
     <nav aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="GAMGOMA00 home">
-        <span class="brand-mark" aria-hidden="true">☠</span>
-        <span class="brand-name">GAMGOMA<span>00</span></span>
+        <span class="brand-name">GAMGOMA<span class="logo-zero">0<i class="inline-skull" aria-hidden="true">☠</i></span><span class="wordmark-accent">0</span></span>
       </a>
       <div class="nav-links">
         <a href="#about">ABOUT</a>
